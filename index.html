@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ngủ Ngon Nhé — Chồng & Vợ 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --card: rgba(20, 26, 54, 0.72);
+      --card-border: rgba(255, 255, 255, 0.22);
+      --text: #f8fafc;
+      --muted: #e2e8f0;
+      --pink: #fb7185;
+      --purple: #a78bfa;
+      --gold: #fbbf24;
+      --mint: #34d399;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background:
+        linear-gradient(180deg, rgba(12, 16, 36, 0.25) 0%, rgba(8, 11, 26, 0.42) 100%),
+        url("bg.jpg.png") center center / cover no-repeat fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 22px 16px 50px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nền sao lấp lánh */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 80px 120px, #fbcfe8, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 160px 60px, #ddd6fe, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 260px 190px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 330px 90px, #fde68a, rgba(0,0,0,0));
+      background-size: 360px 260px;
+      animation: twinkle 4s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.35; }
+      100% { opacity: 0.9; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .moon-icon {
+      font-size: 2.3rem;
+      display: inline-block;
+      animation: floatMoon 3.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.6));
+    }
+    @keyframes floatMoon {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-6px) rotate(6deg); }
+    }
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fbcfe8, #e9d5ff, #fde68a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 4px;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Thẻ kính mờ đáng yêu */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 26px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease;
+    }
+
+    /* Màn hình chọn vai trò */
+    .role-box {
+      text-align: center;
+      padding: 32px 20px;
+      margin-top: 30px;
+    }
+    .role-box h2 { font-size: 1.25rem; margin-bottom: 8px; }
+    .role-box p { color: var(--muted); font-size: 0.92rem; margin-bottom: 24px; }
+    .role-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .role-btn {
+      padding: 22px 12px;
+      border-radius: 22px;
+      border: 1.5px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .role-btn span { display: block; font-size: 2.3rem; margin-bottom: 8px; }
+    .role-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--pink);
+      background: rgba(251, 113, 133, 0.2);
+    }
+
+    /* Banner lời nhắn ngọt ngào từ người kia */
+    .love-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.42), rgba(167, 139, 250, 0.42));
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(251, 113, 133, 0.65);
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #ffe4e6;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Avatar + trạng thái */
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .avatar-wrap {
+      position: relative;
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.18);
+    }
+    .avatar-wrap.is-sleeping {
+      background: rgba(99, 102, 241, 0.28);
+      border-color: rgba(165, 180, 252, 0.55);
+      animation: breathe 3s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .zzz {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ddd6fe;
+      animation: floatZ 2s ease-in-out infinite;
+    }
+    @keyframes floatZ {
+      0% { transform: translate(0, 2px) scale(0.9); opacity: 0.5; }
+      50% { transform: translate(3px, -4px) scale(1.1); opacity: 1; }
+      100% { transform: translate(6px, -9px) scale(0.95); opacity: 0.2; }
+    }
+
+    .info-col { flex: 1; }
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .user-title { font-size: 1.12rem; font-weight: 700; }
+    .badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge.sleeping { background: rgba(139, 92, 246, 0.32); color: #ede9fe; }
+    .badge.awake { background: rgba(251, 191, 36, 0.28); color: #fef08a; }
+    .status-detail { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+    .status-detail strong { color: #fff; }
+
+    /* Pill hiển thị hoạt động hiện tại */
+    .mood-pill {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 5px 12px;
+      border-radius: 14px;
+      background: rgba(251, 113, 133, 0.24);
+      border: 1px solid rgba(251, 113, 133, 0.48);
+      color: #ffe4e6;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .mood-time {
+      font-weight: 500;
+      font-size: 0.75rem;
+      opacity: 0.8;
+      margin-left: 4px;
+    }
+
+    /* Khu vực chọn nhanh tâm trạng / hoạt động trong ngày */
+    .mood-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255,255,255,0.18);
+    }
+    .mood-section-title {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 9px;
+      font-weight: 600;
+    }
+    .mood-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mood-chip {
+      padding: 9px 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      line-height: 1.25;
+    }
+    .mood-chip:hover {
+      background: rgba(251, 113, 133, 0.26);
+      border-color: var(--pink);
+      transform: translateY(-1px);
+    }
+    .mood-chip:active { transform: scale(0.97); }
+
+    .custom-mood-row {
+      display: flex;
+      gap: 7px;
+    }
+    .custom-mood-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(12, 16, 36, 0.65);
+      color: #fff;
+      font-size: 0.84rem;
+    }
+    .custom-mood-row input::placeholder { color: rgba(226, 232, 240, 0.6); }
+    .custom-mood-row button {
+      padding: 9px 14px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Nút bấm chính */
+    .main-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+    .main-btn.to-sleep {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    }
+    .main-btn.to-wake {
+      background: linear-gradient(135deg, #f59e0b, #fb7185);
+    }
+    .main-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .main-btn:active { transform: scale(0.97); }
+
+    /* Nút gửi tim / nhắc ngủ */
+    .nudge-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 15px;
+      border: 1.5px dashed rgba(251, 113, 133, 0.65);
+      background: rgba(251, 113, 133, 0.18);
+      color: #ffe4e6;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .nudge-btn:hover {
+      background: rgba(251, 113, 133, 0.3);
+      transform: scale(1.01);
+    }
+
+    .sub-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: #ddd6fe;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* Nhập bù giờ ngủ */
+    .manual-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255,255,255,0.18);
+    }
+    .manual-box label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 6px; }
+    .manual-row { display: flex; gap: 8px; }
+    .manual-row input {
+      flex: 1;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 22, 46, 0.88);
+      color: #fff;
+      font-size: 0.86rem;
+    }
+    .manual-row button {
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: none;
+      background: var(--pink);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Thống kê cú đêm */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .stat-box {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 22px;
+      padding: 15px 12px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.55rem; font-weight: 700; color: #fda4af; margin: 3px 0; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    /* Lịch sử */
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.88rem;
+    }
+    .log-item:last-child { border-bottom: none; }
+    .log-meta { color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+    .tag-late {
+      background: rgba(251, 113, 133, 0.25);
+      color: #fecdd3;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .tag-ok {
+      background: rgba(52, 211, 153, 0.25);
+      color: #a7f3d0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    /* Hiệu ứng tim bay */
+    .floating-heart {
+      position: fixed;
+      bottom: 20px;
+      font-size: 1.6rem;
+      pointer-events: none;
+      z-index: 999;
+      animation: flyUp 2.2s ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      100% { transform: translateY(-75vh) scale(1.4) rotate(18deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <div class="container">
+    <header>
+      <div class="moon-icon">🌙</div>
+      <h1>Góc Nhỏ Của Đôi Ta</h1>
+      <p>Chồng & Vợ • Chia sẻ từng khoảnh khắc mỗi ngày 💕</p>
+    </header>
+
+    <!-- Màn hình chọn vai trò -->
+    <div id="role-screen" class="card role-box" style="display:none;">
+      <h2>Ai đang mở máy đó ạ? 🥰</h2>
+      <p>Chọn đúng người để đồng bộ trạng thái với nửa kia nhé!</p>
+      <div class="role-btns">
+        <button class="role-btn" onclick="selectRole('quang')">
+          <span>🤵‍♂️</span>Mình là Chồng
+        </button>
+        <button class="role-btn" onclick="selectRole('mai')">
+          <span>👰‍♀️</span>Mình là Vợ
+        </button>
+      </div>
+    </div>
+
+    <!-- Màn hình chính -->
+    <div id="main-screen" style="display:none;">
+      <!-- Lời nhắn vừa nhận từ người kia -->
+      <div id="love-banner" class="love-banner"></div>
+
+      <!-- Thẻ của bản thân -->
+      <div class="card">
+        <div class="profile-row">
+          <div class="avatar-wrap" id="my-avatar">
+            <span id="my-emoji">🤵‍♂️</span>
+            <span class="zzz" id="my-zzz" style="display:none;">zZz</span>
+          </div>
+          <div class="info-col">
+            <div class="top-line">
+              <span class="user-title" id="my-name">Của bạn</span>
+              <span class="badge awake" id="my-badge">☀️ Đang thức</span>
+            </div>
+            <div class="status-detail" id="my-detail">Đang kết nối dữ liệu...</div>
+            <div id="my-mood-display"></div>
+          </div>
+        </div>
+
+        <button class="main-btn to-sleep" id="toggle-btn" onclick="handleToggleSleep()">🌙 Chồng đi ngủ đây!</button>
+
+        <!-- Bảng chọn nhanh hoạt động & cảm xúc trong ngày -->
+        <div class="mood-section">
+          <div class="mood-section-title">✨ Cập nhật nhanh cho người kia biết:</div>
+          <div class="mood-grid">
+            <button class="mood-chip" onclick="setMood('🛵 Đang trên đường đón nè')">🛵 Đang trên đường đón</button>
+            <button class="mood-chip" onclick="setMood('🏠 Đi làm về rồi nè')">🏠 Đi làm về rồi</button>
+            <button class="mood-chip" onclick="setMood('🥰 Nay yêu nhiều lắm lunnn')">🥰 Nay yêu nhiều lắm</button>
+            <button class="mood-chip" onclick="setMood('🥺 Đang chán quá à...')">🥺 Đang chán quá</button>
+            <button class="mood-chip" onclick="setMood('🎬 Đang xem phim')">🎬 Đang xem phim</button>
+            <button class="mood-chip" onclick="setMood('📱 Đang chơi điện thoại')">📱 Đang chơi điện thoại</button>
+            <button class="mood-chip" onclick="setMood('🍻 Đang đi ăn với mọi người')">🍻 Đang đi ăn với mọi người</button>
+            <button class="mood-chip" onclick="setMood('😤 Đang dỗi cần được dỗ')">😤 Đang dỗi cần được dỗ</button>
+            <button class="mood-chip" onclick="setMood('🤗 Đang cần được ấp')">🤗 Đang cần được ấp</button>
+            <button class="mood-chip" onclick="setMood('🍚 Đang ăn cơm ngon')">🍚 Đang ăn cơm ngon</button>
+            <button class="mood-chip" onclick="setMood('😫 Hơi mệt xíu cần ôm')">😫 Hơi mệt xíu</button>
+            <button class="mood-chip" onclick="setMood('💭 Đang nhớ người kia lắm')">💭 Đang nhớ lắm</button>
+          </div>
+          <div class="custom-mood-row">
+            <input type="text" id="custom-mood-input" placeholder="Hoặc gõ tâm trạng riêng..." maxlength="60" />
+            <button onclick="sendCustomMood()">Gửi 💕</button>
+          </div>
+        </div>
+
+        <div class="sub-actions">
+          <button class="link-btn" onclick="toggleManualBox()">⏰ Quên bấm giờ ngủ?</button>
+          <button class="link-btn" style="color: var(--muted);" onclick="switchUser()">Đổi người dùng</button>
+        </div>
+
+        <div class="manual-box" id="manual-box">
+          <label>Chọn thời điểm bắt đầu lên giường:</label>
+          <div class="manual-row">
+            <input type="datetime-local" id="manual-time" />
+            <button onclick="saveManualSleep()">Lưu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thẻ của người kia -->
+      <div class="card">
+        <div class="profile-row" style="margin-bottom:0;">
+          <div class="avatar-wrap" id="partner-avatar">
+            <span id="partner-emoji">👰‍♀️</span>
+            <span class="zzz" id="partner-zzz" style="display:none;">zZz</span>
+          </div>
+          <div class="info-col">
+            <div class="top-line">
+              <span class="user-title" id="partner-name">Người kia</span>
+              <span class="badge awake" id="partner-badge">Đang tải...</span>
+            </div>
+            <div class="status-detail" id="partner-detail">Đang đồng bộ trạng thái...</div>
+            <div id="partner-mood-display"></div>
+          </div>
+        </div>
+
+        <button class="nudge-btn" id="nudge-btn" onclick="sendLoveNudge()">💕 Gửi tim & nhắc ngủ ngoan</button>
+      </div>
+
+      <!-- Đếm số lần thức khuya -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">🦉 Cú đêm — Chồng</div>
+          <div class="stat-num" id="late-quang">0</div>
+          <div class="stat-label">lần ngủ sau 23:30</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">🦉 Cú đêm — Vợ</div>
+          <div class="stat-num" id="late-mai">0</div>
+          <div class="stat-label">lần ngủ sau 23:30</div>
+        </div>
+      </div>
+
+      <!-- Lịch sử giấc ngủ -->
+      <div class="card">
+        <div class="top-line" style="margin-bottom:8px;">
+          <span class="user-title" style="font-size:1.02rem;">📖 Nhật ký những đêm qua</span>
+        </div>
+        <div id="log-list">
+          <p style="color:var(--muted); font-size:0.86rem;">Chưa có dữ liệu giấc ngủ nào nè.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCZGLBnEoS4uOrUOqPTnESozMAETgrPOzk",
+      authDomain: "quangmaisleep.firebaseapp.com",
+      projectId: "quangmaisleep",
+      storageBucket: "quangmaisleep.firebasestorage.app",
+      messagingSenderId: "986820807043",
+      appId: "1:986820807043:web:0104c32a1b9c9217384eb6",
+      measurementId: "G-52FM54RPGS"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let currentUser = localStorage.getItem("qm_sleep_user") || "";
+    let myState = { status: "awake", lastSleepTime: null, lastWakeTime: null };
+    let partnerStatus = "awake";
+
+    function spawnHearts(count = 10) {
+      const icons = ["💕", "💖", "✨", "🥰", "🌸"];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "floating-heart";
+          el.innerText = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = (15 + Math.random() * 70) + "vw";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 2300);
+        }, i * 90);
+      }
+    }
+
+    function formatTime(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) +
+             " (" + d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" }) + ")";
+    }
+
+    function isLateSleep(isoStr) {
+      const d = new Date(isoStr);
+      const mins = d.getHours() * 60 + d.getMinutes();
+      return mins > (23 * 60 + 30) || mins < (5 * 60);
+    }
+
+    window.selectRole = (role) => {
+      currentUser = role;
+      localStorage.setItem("qm_sleep_user", role);
+      spawnHearts(8);
+      startApp();
+    };
+
+    window.switchUser = () => {
+      localStorage.removeItem("qm_sleep_user");
+      location.reload();
+    };
+
+    window.toggleManualBox = () => {
+      const box = document.getElementById("manual-box");
+      box.style.display = box.style.display === "block" ? "none" : "block";
+    };
+
+    window.saveManualSleep = async () => {
+      const val = document.getElementById("manual-time").value;
+      if (!val) return alert("Chọn ngày giờ trước đã nhé!");
+      const iso = new Date(val).toISOString();
+      await setDoc(doc(db, "users", currentUser), {
+        status: "sleeping",
+        lastSleepTime: iso
+      }, { merge: true });
+      document.getElementById("manual-box").style.display = "none";
+      spawnHearts(8);
+    };
+
+    window.setMood = async (moodText) => {
+      spawnHearts(10);
+      const now = new Date().toISOString();
+      const sender = currentUser === "quang" ? "Chồng" : "Vợ";
+      await setDoc(doc(db, "users", currentUser), {
+        mood: moodText,
+        moodAt: now
+      }, { merge: true });
+
+      await setDoc(doc(db, "nudge", "latest"), {
+        from: currentUser,
+        text: `${sender} vừa cập nhật: "${moodText}"`,
+        at: now
+      });
+    };
+
+    window.sendCustomMood = async () => {
+      const input = document.getElementById("custom-mood-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      await setMood("💌 " + text);
+    };
+
+    window.sendLoveNudge = async () => {
+      spawnHearts(14);
+      const sender = currentUser === "quang" ? "Chồng" : "Vợ";
+      const receiver = currentUser === "quang" ? "Vợ" : "Chồng";
+      const msg = partnerStatus === "sleeping"
+        ? `${sender} vừa gửi một cái ôm chúc ${receiver} ngủ thật ngon mơ đẹp 💕`
+        : `${sender} đang nghĩ tới ${receiver} nhiều lắm nè 🥰`;
+
+      await setDoc(doc(db, "nudge", "latest"), {
+        from: currentUser,
+        text: msg,
+        at: new Date().toISOString()
+      });
+    };
+
+    window.handleToggleSleep = async () => {
+      const now = new Date().toISOString();
+
+      if (myState.status !== "sleeping") {
+        spawnHearts(12);
+        await setDoc(doc(db, "users", currentUser), {
+          status: "sleeping",
+          lastSleepTime: now,
+          mood: "💤 Đang đắp chăn ngủ ngoan",
+          moodAt: now
+        }, { merge: true });
+      } else {
+        spawnHearts(10);
+        const sleepStart = myState.lastSleepTime || now;
+        const diffMs = Math.max(0, new Date(now) - new Date(sleepStart));
+        const hours = (diffMs / 3600000).toFixed(1);
+        const late = isLateSleep(sleepStart);
+
+        await addDoc(collection(db, "sleep_logs"), {
+          user: currentUser,
+          sleepAt: sleepStart,
+          wakeAt: now,
+          hours: Number(hours),
+          isLate: late,
+          createdAt: Date.now()
+        });
+
+        await setDoc(doc(db, "users", currentUser), {
+          status: "awake",
+          lastWakeTime: now,
+          mood: "☀️ Mới thức dậy nè!",
+          moodAt: now
+        }, { merge: true });
+      }
+    };
+
+    function startApp() {
+      if (!currentUser) {
+        document.getElementById("role-screen").style.display = "block";
+        return;
+      }
+      document.getElementById("role-screen").style.display = "none";
+      document.getElementById("main-screen").style.display = "block";
+
+      const isHusband = currentUser === "quang";
+      const partnerId = isHusband ? "mai" : "quang";
+
+      document.getElementById("my-name").innerText = isHusband ? "Chồng (Bạn)" : "Vợ (Bạn)";
+      document.getElementById("partner-name").innerText = isHusband ? "Vợ yêu" : "Chồng yêu";
+      document.getElementById("my-emoji").innerText = isHusband ? "🤵‍♂️" : "👰‍♀️";
+      document.getElementById("partner-emoji").innerText = isHusband ? "👰‍♀️" : "🤵‍♂️";
+
+      onSnapshot(doc(db, "users", currentUser), (snap) => {
+        if (snap.exists()) myState = snap.data();
+        const sleeping = myState.status === "sleeping";
+        const badge = document.getElementById("my-badge");
+        const detail = document.getElementById("my-detail");
+        const btn = document.getElementById("toggle-btn");
+        const avatar = document.getElementById("my-avatar");
+        const zzz = document.getElementById("my-zzz");
+        const moodEl = document.getElementById("my-mood-display");
+        const me = isHusband ? "Chồng" : "Vợ";
+
+        if (sleeping) {
+          badge.className = "badge sleeping";
+          badge.innerText = "💤 Đang khò khò";
+          detail.innerHTML = `Lên giường từ lúc <strong>${formatTime(myState.lastSleepTime)}</strong>`;
+          btn.className = "main-btn to-wake";
+          btn.innerText = `☀️ ${me} dậy rồi nè!`;
+          avatar.classList.add("is-sleeping");
+          zzz.style.display = "block";
+        } else {
+          badge.className = "badge awake";
+          badge.innerText = "☀️ Đang thức";
+          detail.innerHTML = myState.lastWakeTime
+            ? `Thức dậy gần nhất lúc <strong>${formatTime(myState.lastWakeTime)}</strong>`
+            : "Sẵn sàng ghi nhận hoạt động hôm nay nha.";
+          btn.className = "main-btn to-sleep";
+          btn.innerText = `🌙 ${me} đi ngủ đây!`;
+          avatar.classList.remove("is-sleeping");
+          zzz.style.display = "none";
+        }
+
+        if (myState.mood) {
+          moodEl.innerHTML = `<span class="mood-pill">${myState.mood}<span class="mood-time">${formatTime(myState.moodAt)}</span></span>`;
+        }
+      });
+
+      onSnapshot(doc(db, "users", partnerId), (snap) => {
+        const badge = document.getElementById("partner-badge");
+        const detail = document.getElementById("partner-detail");
+        const avatar = document.getElementById("partner-avatar");
+        const zzz = document.getElementById("partner-zzz");
+        const nudgeBtn = document.getElementById("nudge-btn");
+        const moodEl = document.getElementById("partner-mood-display");
+        const partnerShort = isHusband ? "Vợ" : "Chồng";
+
+        if (!snap.exists()) {
+          badge.className = "badge awake";
+          badge.innerText = "Chưa có dữ liệu";
+          detail.innerText = `${partnerShort} chưa cập nhật trạng thái lần nào.`;
+          return;
+        }
+        const p = snap.data();
+        partnerStatus = p.status || "awake";
+
+        if (partnerStatus === "sleeping") {
+          badge.className = "badge sleeping";
+          badge.innerText = "💤 Đang ngủ say";
+          detail.innerHTML = `Đã đi ngủ lúc <strong>${formatTime(p.lastSleepTime)}</strong>`;
+          avatar.classList.add("is-sleeping");
+          zzz.style.display = "block";
+          nudgeBtn.innerText = `💕 Gửi cái ôm chúc ${partnerShort} ngủ ngon`;
+        } else {
+          badge.className = "badge awake";
+          badge.innerText = "☀️ Đang thức";
+          detail.innerHTML = p.lastWakeTime
+            ? `Đã thức dậy lúc <strong>${formatTime(p.lastWakeTime)}</strong>`
+            : "Hiện đang thức nè.";
+          avatar.classList.remove("is-sleeping");
+          zzz.style.display = "none";
+          nudgeBtn.innerText = `💌 Thả tim & nhắn nhủ ${partnerShort} ngay!`;
+        }
+
+        if (p.mood) {
+          moodEl.innerHTML = `<span class="mood-pill">${p.mood}<span class="mood-time">${formatTime(p.moodAt)}</span></span>`;
+        }
+      });
+
+      onSnapshot(doc(db, "nudge", "latest"), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        const banner = document.getElementById("love-banner");
+        banner.style.display = "block";
+        banner.innerHTML = `${data.text} <span style="opacity:0.75;font-size:0.78rem;">(${formatTime(data.at)})</span>`;
+      });
+
+      const q = query(collection(db, "sleep_logs"), orderBy("createdAt", "desc"), limit(30));
+      onSnapshot(q, (snapshot) => {
+        let lateQuang = 0;
+        let lateMai = 0;
+        const listEl = document.getElementById("log-list");
+        let html = "";
+
+        snapshot.forEach((docSnap) => {
+          const item = docSnap.data();
+          if (item.isLate) {
+            if (item.user === "quang") lateQuang++;
+            if (item.user === "mai") lateMai++;
+          }
+          const who = item.user === "quang" ? "🤵‍♂️ Chồng" : "👰‍♀️ Vợ";
+          const tag = item.isLate
+            ? `<span class="tag-late">🦉 Thức khuya</span>`
+            : `<span class="tag-ok">✨ Ngoan lắm</span>`;
+          html += `
+            <div class="log-item">
+              <div>
+                <strong>${who}</strong> • Ngủ <strong>${item.hours} tiếng</strong>
+                <div class="log-meta">${formatTime(item.sleepAt)} → ${formatTime(item.wakeAt)}</div>
+              </div>
+              <div>${tag}</div>
+            </div>
+          `;
+        });
+
+        document.getElementById("late-quang").innerText = lateQuang;
+        document.getElementById("late-mai").innerText = lateMai;
+        if (html) listEl.innerHTML = html;
+      });
+    }
+
+    startApp();
+  </script>
+</body>
+</html>
