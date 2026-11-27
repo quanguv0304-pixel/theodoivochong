@@ -35,7 +35,6 @@
       position: relative;
     }
 
-    /* Nền sao lấp lánh */
     .stars {
       position: fixed;
       inset: 0;
@@ -92,7 +91,6 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
     }
 
-    /* Thẻ kính mờ đáng yêu */
     .card {
       background: var(--card);
       backdrop-filter: blur(12px);
@@ -105,7 +103,6 @@
       transition: transform 0.25s ease;
     }
 
-    /* Màn hình chọn vai trò */
     .role-box {
       text-align: center;
       padding: 32px 20px;
@@ -132,7 +129,6 @@
       background: rgba(251, 113, 133, 0.2);
     }
 
-    /* Banner lời nhắn ngọt ngào từ người kia */
     .love-banner {
       display: none;
       background: linear-gradient(135deg, rgba(251, 113, 133, 0.42), rgba(167, 139, 250, 0.42));
@@ -152,7 +148,6 @@
       100% { transform: scale(1); opacity: 1; }
     }
 
-    /* Avatar + trạng thái */
     .profile-row {
       display: flex;
       align-items: center;
@@ -215,7 +210,6 @@
     .status-detail { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
     .status-detail strong { color: #fff; }
 
-    /* Pill hiển thị hoạt động hiện tại */
     .mood-pill {
       display: inline-block;
       margin-top: 7px;
@@ -234,7 +228,6 @@
       margin-left: 4px;
     }
 
-    /* Khu vực chọn nhanh tâm trạng / hoạt động trong ngày */
     .mood-section {
       margin-top: 14px;
       padding-top: 14px;
@@ -297,7 +290,6 @@
       cursor: pointer;
     }
 
-    /* Nút bấm chính */
     .main-btn {
       width: 100%;
       padding: 15px;
@@ -319,7 +311,6 @@
     .main-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
     .main-btn:active { transform: scale(0.97); }
 
-    /* Nút gửi tim / nhắc ngủ */
     .nudge-btn {
       width: 100%;
       margin-top: 12px;
@@ -354,7 +345,6 @@
     }
     .link-btn:hover { text-decoration: underline; }
 
-    /* Nhập bù giờ ngủ */
     .manual-box {
       display: none;
       margin-top: 14px;
@@ -382,6 +372,83 @@
       cursor: pointer;
     }
 
+    /* Timeline nhật ký hoạt động trong ngày */
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+    .tab-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+    .timeline-box {
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-top: 6px;
+    }
+    .timeline-box::-webkit-scrollbar { width: 4px; }
+    .timeline-box::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.22);
+      border-radius: 4px;
+    }
+    .tl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-time {
+      min-width: 48px;
+      padding: 3px 6px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.1);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 1px;
+    }
+    .tl-content {
+      flex: 1;
+      font-size: 0.86rem;
+      line-height: 1.38;
+    }
+    .tl-who {
+      font-weight: 700;
+      color: #fbcfe8;
+      margin-right: 4px;
+    }
+    .tl-date-tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      opacity: 0.75;
+      margin-left: 4px;
+    }
+    .tl-del {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+    .tl-del:hover { color: #fda4af; }
+
     /* Thống kê cú đêm */
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .stat-box {
@@ -396,7 +463,7 @@
     .stat-num { font-size: 1.55rem; font-weight: 700; color: #fda4af; margin: 3px 0; }
     .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
-    /* Lịch sử */
+    /* Lịch sử giấc ngủ */
     .log-item {
       display: flex;
       justify-content: space-between;
@@ -424,7 +491,6 @@
       font-size: 0.75rem;
     }
 
-    /* Hiệu ứng tim bay */
     .floating-heart {
       position: fixed;
       bottom: 20px;
@@ -465,7 +531,6 @@
 
     <!-- Màn hình chính -->
     <div id="main-screen" style="display:none;">
-      <!-- Lời nhắn vừa nhận từ người kia -->
       <div id="love-banner" class="love-banner"></div>
 
       <!-- Thẻ của bản thân -->
@@ -487,7 +552,6 @@
 
         <button class="main-btn to-sleep" id="toggle-btn" onclick="handleToggleSleep()">🌙 Chồng đi ngủ đây!</button>
 
-        <!-- Bảng chọn nhanh hoạt động & cảm xúc trong ngày -->
         <div class="mood-section">
           <div class="mood-section-title">✨ Cập nhật nhanh cho người kia biết:</div>
           <div class="mood-grid">
@@ -544,6 +608,20 @@
         <button class="nudge-btn" id="nudge-btn" onclick="sendLoveNudge()">💕 Gửi tim & nhắc ngủ ngoan</button>
       </div>
 
+      <!-- Dòng thời gian hoạt động trong ngày -->
+      <div class="card">
+        <div class="top-line" style="margin-bottom:8px;">
+          <span class="user-title" style="font-size:1.02rem;">🕒 Dòng thời gian trong ngày</span>
+          <div class="filter-tabs">
+            <button class="tab-btn active" id="tab-today" onclick="switchTimelineFilter('today')">Hôm nay</button>
+            <button class="tab-btn" id="tab-all" onclick="switchTimelineFilter('all')">Tất cả</button>
+          </div>
+        </div>
+        <div class="timeline-box" id="mood-timeline">
+          <p style="color:var(--muted); font-size:0.86rem;">Chưa có hoạt động nào được ghi lại hôm nay.</p>
+        </div>
+      </div>
+
       <!-- Đếm số lần thức khuya -->
       <div class="stats-grid">
         <div class="stat-box">
@@ -572,7 +650,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-    import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, addDoc, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCZGLBnEoS4uOrUOqPTnESozMAETgrPOzk",
@@ -590,6 +668,8 @@
     let currentUser = localStorage.getItem("qm_sleep_user") || "";
     let myState = { status: "awake", lastSleepTime: null, lastWakeTime: null };
     let partnerStatus = "awake";
+    let timelineFilter = "today";
+    let cachedMoodLogs = [];
 
     function spawnHearts(count = 10) {
       const icons = ["💕", "💖", "✨", "🥰", "🌸"];
@@ -612,10 +692,83 @@
              " (" + d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" }) + ")";
     }
 
+    function formatHourOnly(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      return d.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatDayOnly(isoStr) {
+      if (!isoStr) return "";
+      const d = new Date(isoStr);
+      return d.toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" });
+    }
+
+    function isToday(isoStr) {
+      if (!isoStr) return false;
+      const d = new Date(isoStr);
+      const now = new Date();
+      return d.getDate() === now.getDate() &&
+             d.getMonth() === now.getMonth() &&
+             d.getFullYear() === now.getFullYear();
+    }
+
     function isLateSleep(isoStr) {
       const d = new Date(isoStr);
       const mins = d.getHours() * 60 + d.getMinutes();
       return mins > (23 * 60 + 30) || mins < (5 * 60);
+    }
+
+    async function logActivity(user, text, isoTime) {
+      await addDoc(collection(db, "mood_logs"), {
+        user: user,
+        text: text,
+        at: isoTime,
+        createdAt: Date.now()
+      });
+    }
+
+    window.deleteMoodLog = async (docId) => {
+      await deleteDoc(doc(db, "mood_logs", docId));
+    };
+
+    window.switchTimelineFilter = (mode) => {
+      timelineFilter = mode;
+      document.getElementById("tab-today").classList.toggle("active", mode === "today");
+      document.getElementById("tab-all").classList.toggle("active", mode === "all");
+      renderTimeline();
+    };
+
+    function renderTimeline() {
+      const box = document.getElementById("mood-timeline");
+      const items = timelineFilter === "today"
+        ? cachedMoodLogs.filter(item => isToday(item.at))
+        : cachedMoodLogs;
+
+      if (!items.length) {
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.86rem; padding:6px 0;">${
+          timelineFilter === "today"
+            ? "Hôm nay chưa có hoạt động nào được lưu nè."
+            : "Chưa có dữ liệu lịch sử hoạt động."
+        }</p>`;
+        return;
+      }
+
+      let html = "";
+      items.forEach(item => {
+        const who = item.user === "quang" ? "🤵‍♂️ Chồng" : "👰‍♀️ Vợ";
+        const dateTag = timelineFilter === "all" ? `<span class="tl-date-tag">${formatDayOnly(item.at)}</span>` : "";
+        html += `
+          <div class="tl-item">
+            <div class="tl-time">${formatHourOnly(item.at)}</div>
+            <div class="tl-content">
+              <span class="tl-who">${who}:</span>${item.text}${dateTag}
+            </div>
+            <button class="tl-del" title="Xóa dòng này" onclick="deleteMoodLog('${item.id}')">✕</button>
+          </div>
+        `;
+      });
+      box.innerHTML = html;
     }
 
     window.selectRole = (role) => {
@@ -641,8 +794,11 @@
       const iso = new Date(val).toISOString();
       await setDoc(doc(db, "users", currentUser), {
         status: "sleeping",
-        lastSleepTime: iso
+        lastSleepTime: iso,
+        mood: "💤 Đã lên giường đi ngủ",
+        moodAt: iso
       }, { merge: true });
+      await logActivity(currentUser, "💤 Đã lên giường đi ngủ (nhập bù)", iso);
       document.getElementById("manual-box").style.display = "none";
       spawnHearts(8);
     };
@@ -655,6 +811,8 @@
         mood: moodText,
         moodAt: now
       }, { merge: true });
+
+      await logActivity(currentUser, moodText, now);
 
       await setDoc(doc(db, "nudge", "latest"), {
         from: currentUser,
@@ -673,6 +831,7 @@
 
     window.sendLoveNudge = async () => {
       spawnHearts(14);
+      const now = new Date().toISOString();
       const sender = currentUser === "quang" ? "Chồng" : "Vợ";
       const receiver = currentUser === "quang" ? "Vợ" : "Chồng";
       const msg = partnerStatus === "sleeping"
@@ -682,7 +841,7 @@
       await setDoc(doc(db, "nudge", "latest"), {
         from: currentUser,
         text: msg,
-        at: new Date().toISOString()
+        at: now
       });
     };
 
@@ -691,18 +850,21 @@
 
       if (myState.status !== "sleeping") {
         spawnHearts(12);
+        const sleepMood = "💤 Đang đắp chăn ngủ ngoan";
         await setDoc(doc(db, "users", currentUser), {
           status: "sleeping",
           lastSleepTime: now,
-          mood: "💤 Đang đắp chăn ngủ ngoan",
+          mood: sleepMood,
           moodAt: now
         }, { merge: true });
+        await logActivity(currentUser, sleepMood, now);
       } else {
         spawnHearts(10);
         const sleepStart = myState.lastSleepTime || now;
         const diffMs = Math.max(0, new Date(now) - new Date(sleepStart));
         const hours = (diffMs / 3600000).toFixed(1);
         const late = isLateSleep(sleepStart);
+        const wakeMood = "☀️ Mới thức dậy nè!";
 
         await addDoc(collection(db, "sleep_logs"), {
           user: currentUser,
@@ -716,9 +878,10 @@
         await setDoc(doc(db, "users", currentUser), {
           status: "awake",
           lastWakeTime: now,
-          mood: "☀️ Mới thức dậy nè!",
+          mood: wakeMood,
           moodAt: now
         }, { merge: true });
+        await logActivity(currentUser, `${wakeMood} (ngủ ${hours} tiếng)`, now);
       }
     };
 
@@ -818,11 +981,22 @@
       onSnapshot(doc(db, "nudge", "latest"), (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
-        const banner = document.getElementById("love-banner");
+        const banner = document.getElementById("family-banner") || document.getElementById("love-banner");
         banner.style.display = "block";
         banner.innerHTML = `${data.text} <span style="opacity:0.75;font-size:0.78rem;">(${formatTime(data.at)})</span>`;
       });
 
+      // Đồng bộ Dòng thời gian hoạt động trong ngày
+      const moodQ = query(collection(db, "mood_logs"), orderBy("createdAt", "desc"), limit(80));
+      onSnapshot(moodQ, (snapshot) => {
+        cachedMoodLogs = [];
+        snapshot.forEach((docSnap) => {
+          cachedMoodLogs.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        renderTimeline();
+      });
+
+      // Đồng bộ lịch sử giấc ngủ & đếm cú đêm
       const q = query(collection(db, "sleep_logs"), orderBy("createdAt", "desc"), limit(30));
       onSnapshot(q, (snapshot) => {
         let lateQuang = 0;
