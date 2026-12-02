@@ -329,6 +329,48 @@
       transform: scale(1.01);
     }
 
+    /* Khoảng cách & Thời tiết */
+    .geo-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-top: 8px;
+    }
+    .geo-distance {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 5px;
+    }
+    .geo-weather {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .geo-tip {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+    .geo-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      background: rgba(52, 211, 153, 0.16);
+      color: #d1fae5;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .geo-btn:hover {
+      background: rgba(52, 211, 153, 0.26);
+    }
+
     .sub-actions {
       display: flex;
       justify-content: space-between;
@@ -555,6 +597,8 @@
         <div class="mood-section">
           <div class="mood-section-title">✨ Cập nhật nhanh cho người kia biết:</div>
           <div class="mood-grid">
+            <button class="mood-chip" onclick="setMood('🏢 Đã đến cty rồi nè')">🏢 Đã đến cty</button>
+            <button class="mood-chip" onclick="setMood('📚 Đang học tập chăm chỉ')">📚 Đang học tập</button>
             <button class="mood-chip" onclick="setMood('🛵 Đang trên đường đón nè')">🛵 Đang trên đường đón</button>
             <button class="mood-chip" onclick="setMood('🏠 Đi làm về rồi nè')">🏠 Đi làm về rồi</button>
             <button class="mood-chip" onclick="setMood('🥰 Nay yêu nhiều lắm lunnn')">🥰 Nay yêu nhiều lắm</button>
@@ -606,6 +650,19 @@
         </div>
 
         <button class="nudge-btn" id="nudge-btn" onclick="sendLoveNudge()">💕 Gửi tim & nhắc ngủ ngoan</button>
+      </div>
+
+      <!-- Khoảng cách & Thời tiết chỗ người kia -->
+      <div class="card">
+        <div class="top-line" style="margin-bottom:4px;">
+          <span class="user-title" style="font-size:1.02rem;">📍 Khoảng cách & Thời tiết</span>
+        </div>
+        <div class="geo-box">
+          <div class="geo-distance" id="geo-distance">Chưa có đủ tọa độ của cả hai</div>
+          <div class="geo-weather" id="geo-weather">Bấm nút bên dưới để chia sẻ vị trí và xem thời tiết chỗ người kia nhé.</div>
+          <div class="geo-tip" id="geo-tip"></div>
+        </div>
+        <button class="geo-btn" id="geo-btn" onclick="updateLocationAndWeather()">📍 Cập nhật vị trí & thời tiết của mình</button>
       </div>
 
       <!-- Dòng thời gian hoạt động trong ngày -->
@@ -667,9 +724,11 @@
 
     let currentUser = localStorage.getItem("qm_sleep_user") || "";
     let myState = { status: "awake", lastSleepTime: null, lastWakeTime: null };
+    let partnerData = null;
     let partnerStatus = "awake";
     let timelineFilter = "today";
     let cachedMoodLogs = [];
+    let lastFetchedWeatherKey = "";
 
     function spawnHearts(count = 10) {
       const icons = ["💕", "💖", "✨", "🥰", "🌸"];
@@ -718,6 +777,116 @@
       const mins = d.getHours() * 60 + d.getMinutes();
       return mins > (23 * 60 + 30) || mins < (5 * 60);
     }
+
+    // Công thức Haversine tính khoảng cách km giữa 2 tọa độ
+    function calcDistanceKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function describeWeatherCode(code) {
+      if (code === 0) return { label: "Trời quang nắng đẹp", rainy: false };
+      if ([1, 2, 3].includes(code)) return { label: "Ít mây / Có mây", rainy: false };
+      if ([45, 48].includes(code)) return { label: "Có sương mù nhẹ", rainy: false };
+      if ([51, 53, 55, 56, 57].includes(code)) return { label: "Có mưa phùn", rainy: true };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: "Đang có mưa", rainy: true };
+      if ([95, 96, 99].includes(code)) return { label: "Có dông sét", rainy: true };
+      return { label: "Thời tiết ổn định", rainy: false };
+    }
+
+    async function refreshDistanceAndWeather() {
+      const distEl = document.getElementById("geo-distance");
+      const weatherEl = document.getElementById("geo-weather");
+      const tipEl = document.getElementById("geo-tip");
+      if (!distEl || !weatherEl) return;
+
+      const partnerShort = currentUser === "quang" ? "Vợ" : "Chồng";
+      const myLoc = myState.location;
+      const pLoc = partnerData && partnerData.location;
+
+      if (myLoc && pLoc && typeof myLoc.lat === "number" && typeof pLoc.lat === "number") {
+        const km = calcDistanceKm(myLoc.lat, myLoc.lng, pLoc.lat, pLoc.lng);
+        if (km < 0.1) {
+          distEl.innerText = "💞 Đang ở ngay cạnh nhau rồi nè!";
+        } else if (km < 1) {
+          distEl.innerText = `📏 Hai đứa đang cách nhau khoảng ${Math.round(km * 1000)} m`;
+        } else {
+          distEl.innerText = `📏 Hai đứa đang cách nhau ${km.toFixed(1)} km`;
+        }
+      } else if (pLoc) {
+        distEl.innerText = `📍 ${partnerShort} đã cập nhật vị trí (${formatHourOnly(pLoc.at)})`;
+      } else {
+        distEl.innerText = "Chưa có đủ tọa độ của cả hai";
+      }
+
+      if (!pLoc || typeof pLoc.lat !== "number") {
+        weatherEl.innerText = `Chưa có dữ liệu vị trí của ${partnerShort} để xem thời tiết.`;
+        tipEl.innerText = "";
+        return;
+      }
+
+      const key = `${pLoc.lat.toFixed(2)},${pLoc.lng.toFixed(2)},${pLoc.at || ""}`;
+      if (key === lastFetchedWeatherKey) return;
+      lastFetchedWeatherKey = key;
+
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${pLoc.lat}&longitude=${pLoc.lng}&current=temperature_2m,weather_code&timezone=auto`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const temp = data.current && typeof data.current.temperature_2m === "number"
+          ? Math.round(data.current.temperature_2m)
+          : null;
+        const code = data.current ? data.current.weather_code : 0;
+        const info = describeWeatherCode(code);
+
+        if (temp !== null) {
+          weatherEl.innerHTML = `Chỗ <strong>${partnerShort}</strong> (cập nhật ${formatHourOnly(pLoc.at)}): <strong>${temp}°C</strong> • ${info.label}`;
+          if (info.rainy) {
+            tipEl.innerText = `☔ Chỗ ${partnerShort} đang có mưa, đi lại nhớ mang áo mưa nhé!`;
+          } else if (temp <= 19) {
+            tipEl.innerText = `🧥 Chỗ ${partnerShort} hơi se lạnh (${temp}°C), nhớ mặc thêm áo ấm nha!`;
+          } else if (temp >= 34) {
+            tipEl.innerText = `🥤 Chỗ ${partnerShort} khá nóng (${temp}°C), nhớ uống nhiều nước nhé!`;
+          } else {
+            tipEl.innerText = `✨ Thời tiết chỗ ${partnerShort} đang dễ chịu lắm!`;
+          }
+        }
+      } catch (e) {
+        weatherEl.innerText = `Không tải được thời tiết chỗ ${partnerShort} lúc này.`;
+      }
+    }
+
+    window.updateLocationAndWeather = () => {
+      const btn = document.getElementById("geo-btn");
+      if (!navigator.geolocation) {
+        return alert("Trình duyệt này không hỗ trợ định vị.");
+      }
+      btn.innerText = "⏳ Đang lấy vị trí...";
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const now = new Date().toISOString();
+          await setDoc(doc(db, "users", currentUser), {
+            location: {
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              at: now
+            }
+          }, { merge: true });
+          btn.innerText = "📍 Cập nhật vị trí & thời tiết của mình";
+          spawnHearts(6);
+        },
+        () => {
+          btn.innerText = "📍 Cập nhật vị trí & thời tiết của mình";
+          alert("Bạn cần cho phép quyền Vị trí (Location) để tính khoảng cách và thời tiết nhé!");
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    };
 
     async function logActivity(user, text, isoTime) {
       await addDoc(collection(db, "mood_logs"), {
@@ -935,6 +1104,7 @@
         if (myState.mood) {
           moodEl.innerHTML = `<span class="mood-pill">${myState.mood}<span class="mood-time">${formatTime(myState.moodAt)}</span></span>`;
         }
+        refreshDistanceAndWeather();
       });
 
       onSnapshot(doc(db, "users", partnerId), (snap) => {
@@ -947,12 +1117,15 @@
         const partnerShort = isHusband ? "Vợ" : "Chồng";
 
         if (!snap.exists()) {
+          partnerData = null;
           badge.className = "badge awake";
           badge.innerText = "Chưa có dữ liệu";
           detail.innerText = `${partnerShort} chưa cập nhật trạng thái lần nào.`;
+          refreshDistanceAndWeather();
           return;
         }
         const p = snap.data();
+        partnerData = p;
         partnerStatus = p.status || "awake";
 
         if (partnerStatus === "sleeping") {
@@ -976,17 +1149,17 @@
         if (p.mood) {
           moodEl.innerHTML = `<span class="mood-pill">${p.mood}<span class="mood-time">${formatTime(p.moodAt)}</span></span>`;
         }
+        refreshDistanceAndWeather();
       });
 
       onSnapshot(doc(db, "nudge", "latest"), (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
-        const banner = document.getElementById("family-banner") || document.getElementById("love-banner");
+        const banner = document.getElementById("love-banner");
         banner.style.display = "block";
         banner.innerHTML = `${data.text} <span style="opacity:0.75;font-size:0.78rem;">(${formatTime(data.at)})</span>`;
       });
 
-      // Đồng bộ Dòng thời gian hoạt động trong ngày
       const moodQ = query(collection(db, "mood_logs"), orderBy("createdAt", "desc"), limit(80));
       onSnapshot(moodQ, (snapshot) => {
         cachedMoodLogs = [];
@@ -996,7 +1169,6 @@
         renderTimeline();
       });
 
-      // Đồng bộ lịch sử giấc ngủ & đếm cú đêm
       const q = query(collection(db, "sleep_logs"), orderBy("createdAt", "desc"), limit(30));
       onSnapshot(q, (snapshot) => {
         let lateQuang = 0;
