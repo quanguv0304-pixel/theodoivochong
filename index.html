@@ -329,7 +329,7 @@
       transform: scale(1.01);
     }
 
-    /* Khoảng cách & Thời tiết */
+    /* Khoảng cách & Thời tiết cả hai */
     .geo-box {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -341,18 +341,43 @@
       font-size: 0.98rem;
       font-weight: 700;
       color: #fde68a;
-      margin-bottom: 5px;
+      margin-bottom: 10px;
+      text-align: center;
     }
-    .geo-weather {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.45;
+    .weather-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
     }
-    .geo-tip {
-      margin-top: 6px;
+    .weather-item {
+      background: rgba(12, 16, 36, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .w-who {
       font-size: 0.82rem;
       font-weight: 700;
+      color: #fbcfe8;
+      margin-bottom: 4px;
+    }
+    .w-temp {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .w-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .w-tip {
+      margin-top: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: #a7f3d0;
+      line-height: 1.35;
     }
     .geo-btn {
       width: 100%;
@@ -652,15 +677,23 @@
         <button class="nudge-btn" id="nudge-btn" onclick="sendLoveNudge()">💕 Gửi tim & nhắc ngủ ngoan</button>
       </div>
 
-      <!-- Khoảng cách & Thời tiết chỗ người kia -->
+      <!-- Khoảng cách & Thời tiết của cả hai -->
       <div class="card">
         <div class="top-line" style="margin-bottom:4px;">
           <span class="user-title" style="font-size:1.02rem;">📍 Khoảng cách & Thời tiết</span>
         </div>
         <div class="geo-box">
           <div class="geo-distance" id="geo-distance">Chưa có đủ tọa độ của cả hai</div>
-          <div class="geo-weather" id="geo-weather">Bấm nút bên dưới để chia sẻ vị trí và xem thời tiết chỗ người kia nhé.</div>
-          <div class="geo-tip" id="geo-tip"></div>
+          <div class="weather-grid">
+            <div class="weather-item" id="weather-quang">
+              <div class="w-who">🤵‍♂️ Chỗ Chồng</div>
+              <div class="w-desc">Chưa cập nhật vị trí</div>
+            </div>
+            <div class="weather-item" id="weather-mai">
+              <div class="w-who">👰‍♀️ Chỗ Vợ</div>
+              <div class="w-desc">Chưa cập nhật vị trí</div>
+            </div>
+          </div>
         </div>
         <button class="geo-btn" id="geo-btn" onclick="updateLocationAndWeather()">📍 Cập nhật vị trí & thời tiết của mình</button>
       </div>
@@ -728,7 +761,7 @@
     let partnerStatus = "awake";
     let timelineFilter = "today";
     let cachedMoodLogs = [];
-    let lastFetchedWeatherKey = "";
+    const weatherCacheKeys = { quang: "", mai: "" };
 
     function spawnHearts(count = 10) {
       const icons = ["💕", "💖", "✨", "🥰", "🌸"];
@@ -778,7 +811,6 @@
       return mins > (23 * 60 + 30) || mins < (5 * 60);
     }
 
-    // Công thức Haversine tính khoảng cách km giữa 2 tọa độ
     function calcDistanceKm(lat1, lon1, lat2, lon2) {
       const R = 6371;
       const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -790,52 +822,31 @@
     }
 
     function describeWeatherCode(code) {
-      if (code === 0) return { label: "Trời quang nắng đẹp", rainy: false };
-      if ([1, 2, 3].includes(code)) return { label: "Ít mây / Có mây", rainy: false };
-      if ([45, 48].includes(code)) return { label: "Có sương mù nhẹ", rainy: false };
-      if ([51, 53, 55, 56, 57].includes(code)) return { label: "Có mưa phùn", rainy: true };
-      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: "Đang có mưa", rainy: true };
-      if ([95, 96, 99].includes(code)) return { label: "Có dông sét", rainy: true };
-      return { label: "Thời tiết ổn định", rainy: false };
+      if (code === 0) return { label: "Trời quang nắng đẹp", icon: "☀️", rainy: false };
+      if ([1, 2, 3].includes(code)) return { label: "Ít mây / Có mây", icon: "⛅", rainy: false };
+      if ([45, 48].includes(code)) return { label: "Có sương mù nhẹ", icon: "🌫️", rainy: false };
+      if ([51, 53, 55, 56, 57].includes(code)) return { label: "Có mưa phùn", icon: "🌦️", rainy: true };
+      if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return { label: "Đang có mưa", icon: "🌧️", rainy: true };
+      if ([95, 96, 99].includes(code)) return { label: "Có dông sét", icon: "⛈️", rainy: true };
+      return { label: "Thời tiết ổn định", icon: "🌤️", rainy: false };
     }
 
-    async function refreshDistanceAndWeather() {
-      const distEl = document.getElementById("geo-distance");
-      const weatherEl = document.getElementById("geo-weather");
-      const tipEl = document.getElementById("geo-tip");
-      if (!distEl || !weatherEl) return;
+    async function renderPersonWeatherCard(roleKey, loc) {
+      const box = document.getElementById(`weather-${roleKey}`);
+      if (!box) return;
+      const title = roleKey === "quang" ? "🤵‍♂️ Chỗ Chồng" : "👰‍♀️ Chỗ Vợ";
 
-      const partnerShort = currentUser === "quang" ? "Vợ" : "Chồng";
-      const myLoc = myState.location;
-      const pLoc = partnerData && partnerData.location;
-
-      if (myLoc && pLoc && typeof myLoc.lat === "number" && typeof pLoc.lat === "number") {
-        const km = calcDistanceKm(myLoc.lat, myLoc.lng, pLoc.lat, pLoc.lng);
-        if (km < 0.1) {
-          distEl.innerText = "💞 Đang ở ngay cạnh nhau rồi nè!";
-        } else if (km < 1) {
-          distEl.innerText = `📏 Hai đứa đang cách nhau khoảng ${Math.round(km * 1000)} m`;
-        } else {
-          distEl.innerText = `📏 Hai đứa đang cách nhau ${km.toFixed(1)} km`;
-        }
-      } else if (pLoc) {
-        distEl.innerText = `📍 ${partnerShort} đã cập nhật vị trí (${formatHourOnly(pLoc.at)})`;
-      } else {
-        distEl.innerText = "Chưa có đủ tọa độ của cả hai";
-      }
-
-      if (!pLoc || typeof pLoc.lat !== "number") {
-        weatherEl.innerText = `Chưa có dữ liệu vị trí của ${partnerShort} để xem thời tiết.`;
-        tipEl.innerText = "";
+      if (!loc || typeof loc.lat !== "number") {
+        box.innerHTML = `<div class="w-who">${title}</div><div class="w-desc">Chưa cập nhật vị trí</div>`;
         return;
       }
 
-      const key = `${pLoc.lat.toFixed(2)},${pLoc.lng.toFixed(2)},${pLoc.at || ""}`;
-      if (key === lastFetchedWeatherKey) return;
-      lastFetchedWeatherKey = key;
+      const key = `${loc.lat.toFixed(2)},${loc.lng.toFixed(2)},${loc.at || ""}`;
+      if (weatherCacheKeys[roleKey] === key) return;
+      weatherCacheKeys[roleKey] = key;
 
       try {
-        const url = `https://api.open-meteo.com/v1/forecast?latitude=${pLoc.lat}&longitude=${pLoc.lng}&current=temperature_2m,weather_code&timezone=auto`;
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lng}&current=temperature_2m,weather_code&timezone=auto`;
         const res = await fetch(url);
         const data = await res.json();
         const temp = data.current && typeof data.current.temperature_2m === "number"
@@ -845,20 +856,51 @@
         const info = describeWeatherCode(code);
 
         if (temp !== null) {
-          weatherEl.innerHTML = `Chỗ <strong>${partnerShort}</strong> (cập nhật ${formatHourOnly(pLoc.at)}): <strong>${temp}°C</strong> • ${info.label}`;
-          if (info.rainy) {
-            tipEl.innerText = `☔ Chỗ ${partnerShort} đang có mưa, đi lại nhớ mang áo mưa nhé!`;
-          } else if (temp <= 19) {
-            tipEl.innerText = `🧥 Chỗ ${partnerShort} hơi se lạnh (${temp}°C), nhớ mặc thêm áo ấm nha!`;
-          } else if (temp >= 34) {
-            tipEl.innerText = `🥤 Chỗ ${partnerShort} khá nóng (${temp}°C), nhớ uống nhiều nước nhé!`;
-          } else {
-            tipEl.innerText = `✨ Thời tiết chỗ ${partnerShort} đang dễ chịu lắm!`;
-          }
+          let tip = "✨ Thời tiết dễ chịu";
+          if (info.rainy) tip = "☔ Nhớ mang áo mưa nhé!";
+          else if (temp <= 19) tip = "🧥 Hơi lạnh, nhớ mặc ấm!";
+          else if (temp >= 34) tip = "🥤 Trời nóng, nhớ uống nước!";
+
+          box.innerHTML = `
+            <div class="w-who">${title}</div>
+            <div class="w-temp">${info.icon} ${temp}°C</div>
+            <div class="w-desc">${info.label}<br><span style="opacity:0.75;">Lúc ${formatHourOnly(loc.at)}</span></div>
+            <div class="w-tip">${tip}</div>
+          `;
         }
       } catch (e) {
-        weatherEl.innerText = `Không tải được thời tiết chỗ ${partnerShort} lúc này.`;
+        box.innerHTML = `<div class="w-who">${title}</div><div class="w-desc">Không tải được thời tiết</div>`;
       }
+    }
+
+    function refreshDistanceAndWeather() {
+      const distEl = document.getElementById("geo-distance");
+      if (!distEl) return;
+
+      const quangData = currentUser === "quang" ? myState : partnerData;
+      const maiData = currentUser === "mai" ? myState : partnerData;
+      const qLoc = quangData && quangData.location;
+      const mLoc = maiData && maiData.location;
+
+      if (qLoc && mLoc && typeof qLoc.lat === "number" && typeof mLoc.lat === "number") {
+        const km = calcDistanceKm(qLoc.lat, qLoc.lng, mLoc.lat, mLoc.lng);
+        if (km < 0.1) {
+          distEl.innerText = "💞 Hai đứa đang ở ngay cạnh nhau rồi nè!";
+        } else if (km < 1) {
+          distEl.innerText = `📏 Hai đứa đang cách nhau khoảng ${Math.round(km * 1000)} m`;
+        } else {
+          distEl.innerText = `📏 Hai đứa đang cách nhau ${km.toFixed(1)} km`;
+        }
+      } else if (qLoc || mLoc) {
+        const whoUpdated = qLoc ? "Chồng" : "Vợ";
+        const whoMissing = qLoc ? "Vợ" : "Chồng";
+        distEl.innerText = `📍 ${whoUpdated} đã cập nhật (chờ ${whoMissing} bấm cập nhật để đo khoảng cách)`;
+      } else {
+        distEl.innerText = "Chưa có tọa độ — bấm nút bên dưới để cập nhật nhé";
+      }
+
+      renderPersonWeatherCard("quang", qLoc);
+      renderPersonWeatherCard("mai", mLoc);
     }
 
     window.updateLocationAndWeather = () => {
