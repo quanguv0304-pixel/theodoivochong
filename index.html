@@ -35,6 +35,245 @@
       position: relative;
     }
 
+    /* ==================== KHU VƯỜN CỔ TÍCH 3D (08/12/2026 - ASIA/HO_CHI_MINH) ==================== */
+    .garden-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      background: #090c1c;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.95s ease, transform 0.95s ease, filter 0.95s ease;
+    }
+    .garden-overlay.exiting {
+      opacity: 0;
+      transform: scale(1.04);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+    #garden-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    .garden-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.02) 0%, rgba(7, 10, 24, 0.52) 100%),
+        linear-gradient(180deg, rgba(7, 10, 24, 0.55) 0%, rgba(7, 10, 24, 0.12) 45%, rgba(7, 10, 24, 0.68) 100%);
+    }
+    .garden-fx-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.45s ease, backdrop-filter 0.45s ease;
+    }
+    .garden-fx-layer.active-blur {
+      opacity: 1;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(244, 194, 224, 0.16);
+    }
+    .garden-fx-layer.active-light {
+      opacity: 1;
+      background: radial-gradient(circle at 50% 50%, rgba(254, 240, 138, 0.45) 0%, rgba(251, 207, 232, 0.18) 55%, transparent 80%);
+    }
+    .garden-fx-layer.active-bloom {
+      opacity: 1;
+      background: radial-gradient(circle at 50% 50%, rgba(251, 113, 133, 0.26) 0%, rgba(167, 139, 250, 0.14) 50%, transparent 78%);
+    }
+
+    .garden-topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 16px 8px;
+    }
+    .garden-chapter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 20, 44, 0.68);
+      border: 1px solid rgba(251, 207, 232, 0.35);
+      color: #fce7f3;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      backdrop-filter: blur(8px);
+    }
+    .garden-top-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .garden-mini-btn {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 20, 44, 0.68);
+      color: #f8fafc;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .garden-mini-btn:hover {
+      border-color: #fbcfe8;
+      background: rgba(251, 113, 133, 0.25);
+    }
+    .garden-mini-btn.on {
+      border-color: #fde68a;
+      color: #fef08a;
+    }
+
+    .garden-stage {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px 16px 10px;
+      pointer-events: none;
+    }
+    .garden-card {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 410px;
+      max-height: 62vh;
+      overflow-y: auto;
+      background: rgba(16, 20, 42, 0.66);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 207, 232, 0.28);
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 26px rgba(196, 181, 253, 0.14);
+      text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .garden-card.card-swap {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .garden-scene-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(253, 230, 138, 0.32);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .garden-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .g-line {
+      font-size: 0.95rem;
+      line-height: 1.58;
+      color: #f8fafc;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .g-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .g-line.hero-sorry {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: #fecdd3;
+      text-shadow: 0 0 14px rgba(251, 113, 133, 0.32);
+      padding: 4px 2px;
+    }
+    .g-line.final-sorry {
+      color: #fef08a;
+      font-weight: 700;
+    }
+
+    .garden-bottom {
+      position: relative;
+      z-index: 5;
+      padding: 6px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .garden-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .g-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: all 0.3s ease;
+    }
+    .g-dot.active {
+      width: 22px;
+      background: linear-gradient(90deg, #fbcfe8, #fde68a);
+    }
+    .garden-nav-row {
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      gap: 10px;
+    }
+    .garden-back-btn {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 26, 54, 0.72);
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .garden-next-btn {
+      flex: 1;
+      padding: 12px 18px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(254, 205, 211, 0.6);
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.42), rgba(251, 113, 133, 0.48));
+      color: #fff1f2;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 18px rgba(251, 113, 133, 0.24);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .garden-next-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .garden-next-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ==================== APP CHÍNH ==================== */
     .stars {
       position: fixed;
       inset: 0;
@@ -103,7 +342,6 @@
       transition: transform 0.25s ease;
     }
 
-    /* Đếm ngược ngày 14 & Chúc mừng kỷ niệm tháng yêu */
     .anniv-card {
       background: linear-gradient(135deg, rgba(236, 72, 153, 0.28), rgba(139, 92, 246, 0.28));
       border: 1.5px solid rgba(251, 207, 232, 0.45);
@@ -296,7 +534,6 @@
       margin-left: 4px;
     }
 
-    /* Tách riêng 2 khu vực Hoạt động & Cảm xúc */
     .mood-section {
       margin-top: 14px;
       padding-top: 14px;
@@ -412,7 +649,6 @@
       transform: scale(1.01);
     }
 
-    /* Khoảng cách & Thời tiết cả hai */
     .geo-box {
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -522,7 +758,6 @@
       cursor: pointer;
     }
 
-    /* Timeline nhật ký hoạt động trong ngày */
     .filter-tabs {
       display: flex;
       gap: 6px;
@@ -599,7 +834,6 @@
     }
     .tl-del:hover { color: #fda4af; }
 
-    /* Thống kê cú đêm */
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .stat-box {
       background: var(--card);
@@ -613,7 +847,6 @@
     .stat-num { font-size: 1.55rem; font-weight: 700; color: #fda4af; margin: 3px 0; }
     .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
-    /* Lịch sử giấc ngủ */
     .log-item {
       display: flex;
       justify-content: space-between;
@@ -656,6 +889,867 @@
   </style>
 </head>
 <body>
+  <!-- MÀN HÌNH XIN LỖI – KHU VƯỜN CỔ TÍCH 3D (CHỈ MỞ 08/12/2026 ASIA/HO_CHI_MINH) -->
+  <div id="garden-overlay" class="garden-overlay" role="dialog" aria-modal="true" aria-label="Khu vườn cổ tích">
+    <canvas id="garden-canvas"></canvas>
+    <div class="garden-vignette"></div>
+    <div id="garden-fx-layer" class="garden-fx-layer"></div>
+
+    <div class="garden-topbar">
+      <div id="garden-chapter-pill" class="garden-chapter-pill">Chặng 1/5 • Cánh Cổng Khu Vườn</div>
+      <div class="garden-top-actions">
+        <button id="garden-sound-btn" class="garden-mini-btn" type="button" onclick="toggleGardenSound()">🔇 Âm thanh</button>
+        <button id="garden-motion-btn" class="garden-mini-btn" type="button" onclick="toggleReducedMotion()">🌿 Giảm động</button>
+        <button class="garden-mini-btn" type="button" onclick="enterMainAppFromGarden()">Vào app →</button>
+      </div>
+    </div>
+
+    <div class="garden-stage">
+      <div id="garden-card" class="garden-card">
+        <div id="garden-scene-tag" class="garden-scene-tag">🌙 Ánh trăng hé mở</div>
+        <div id="garden-lines" class="garden-lines"></div>
+      </div>
+    </div>
+
+    <div class="garden-bottom">
+      <div id="garden-dots" class="garden-dots">
+        <span class="g-dot active"></span>
+        <span class="g-dot"></span>
+        <span class="g-dot"></span>
+        <span class="g-dot"></span>
+        <span class="g-dot"></span>
+      </div>
+      <div class="garden-nav-row">
+        <button id="garden-prev-btn" class="garden-back-btn" type="button" onclick="prevGardenChapter()" style="display:none;">← Trước</button>
+        <button id="garden-next-btn" class="garden-next-btn" type="button" onclick="nextGardenChapter()">Mở cánh cổng & tiếp tục →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CHAPTERS = [
+        {
+          id: 1,
+          pill: "Chặng 1/5 • Cánh Cổng Khu Vườn",
+          tag: "🌿 Dây leo & hoa hồng bên ánh trăng",
+          btn: "Bước qua cánh cổng →",
+          transitionType: "light",
+          lines: [
+            { text: "Có một điều anh muốn nói với em...", cls: "hero-sorry" }
+          ]
+        },
+        {
+          id: 2,
+          pill: "Chặng 2/5 • Con Đường Hoa",
+          tag: "🌸 Hoa anh đào, đèn lồng & đom đóm",
+          btn: "Đi tiếp dọc con đường →",
+          transitionType: "camera",
+          lines: [
+            { text: "Trước khi em đọc những điều này,", cls: "" },
+            { text: "anh chỉ muốn em biết rằng anh không định dùng những lời hoa mỹ để biện minh cho bản thân.", cls: "" }
+          ]
+        },
+        {
+          id: 3,
+          pill: "Chặng 3/5 • Khu Vườn Tĩnh Lặng",
+          tag: "🌊 Mặt hồ phản chiếu trăng & cánh hoa",
+          btn: "Lắng lại cùng anh →",
+          transitionType: "petal",
+          lines: [
+            { text: "Anh biết mình đã khiến em buồn và khóc.", cls: "hero-sorry" },
+            { text: "Anh nhận ra rằng những gì mình làm đã ảnh hưởng đến cảm xúc của em.", cls: "" }
+          ]
+        },
+        {
+          id: 4,
+          pill: "Chặng 4/5 • Khoảnh Khắc Xin Lỗi",
+          tag: "✨ Ánh sáng trái tim & vòng sóng dịu",
+          btn: "Tới khu vườn bình yên →",
+          transitionType: "particle",
+          lines: [
+            { text: "Anh biết mình đã khiến em buồn và khóc. Anh thật lòng thấy có lỗi vì đã làm tổn thương cảm xúc của em.", cls: "hero-sorry" },
+            { text: "Anh không muốn tìm lý do để giải thích, cũng không muốn dùng bất cứ lời nào để làm nhẹ đi trách nhiệm của mình.", cls: "" },
+            { text: "Anh nhận lỗi vì đã khiến em phải buồn. Anh biết một lời xin lỗi không thể ngay lập tức xóa đi cảm xúc ấy, nhưng anh vẫn muốn nói với em rằng anh thực sự xin lỗi.", cls: "" },
+            { text: "Anh không mong em phải tha thứ ngay lúc này, cũng không cần em phải trả lời điều gì. Anh chỉ muốn em biết rằng anh nói những lời này bằng tất cả sự chân thành.", cls: "" },
+            { text: "Anh xin lỗi em. Thật lòng.", cls: "hero-sorry" }
+          ]
+        },
+        {
+          id: 5,
+          pill: "Chặng 5/5 • Khu Vườn Bình Yên",
+          tag: "🌅 Ánh bình minh dịu dàng trên khu vườn",
+          btn: "Vào ứng dụng 💕",
+          transitionType: "bloom",
+          lines: [
+            { text: "Em cứ dành thời gian cho mình nhé.", cls: "" },
+            { text: "Anh không mong em phải trả lời hay tha thứ ngay lúc này.", cls: "" },
+            { text: "Anh chỉ muốn em biết rằng anh thật lòng xin lỗi.", cls: "final-sorry" }
+          ]
+        }
+      ];
+
+      function isVietnamDate08122026() {
+        try {
+          const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Ho_Chi_Minh",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).format(new Date());
+          return parts === "2026-12-08";
+        } catch (e) {
+          const d = new Date();
+          return d.getFullYear() === 2026 && d.getMonth() === 11 && d.getDate() === 8;
+        }
+      }
+
+      const overlay = document.getElementById("garden-overlay");
+      if (!overlay || !isVietnamDate08122026()) {
+        if (overlay) overlay.style.display = "none";
+        return;
+      }
+
+      overlay.style.display = "flex";
+
+      const canvas = document.getElementById("garden-canvas");
+      const ctx = canvas.getContext("2d");
+      const fxLayer = document.getElementById("garden-fx-layer");
+      const cardEl = document.getElementById("garden-card");
+      const pillEl = document.getElementById("garden-chapter-pill");
+      const tagEl = document.getElementById("garden-scene-tag");
+      const linesEl = document.getElementById("garden-lines");
+      const prevBtn = document.getElementById("garden-prev-btn");
+      const nextBtn = document.getElementById("garden-next-btn");
+      const soundBtn = document.getElementById("garden-sound-btn");
+      const motionBtn = document.getElementById("garden-motion-btn");
+      const dots = Array.from(document.querySelectorAll("#garden-dots .g-dot"));
+
+      let chapterIdx = 0;
+      let isTransitioning = false;
+      let reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let lineTimers = [];
+
+      // Camera & 3D parallax state
+      let camProgress = 0;
+      let camTarget = 0;
+      let gateOpen = 0;
+      let gateTarget = 0.08;
+      let swirlBoost = 0;
+      let petalGust = 0;
+      let bloomWave = 0;
+
+      // Audio (default OFF)
+      let audioCtx = null;
+      let soundOn = false;
+      let windGain = null;
+      let waterGain = null;
+      let chimeTimer = null;
+
+      function ensureAudio() {
+        if (audioCtx) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+
+        // Soft breeze noise
+        const bufSize = audioCtx.sampleRate * 2;
+        const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+        const out = noiseBuf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) {
+          const w = Math.random() * 2 - 1;
+          out[i] = (last + 0.02 * w) / 1.02;
+          last = out[i];
+          out[i] *= 2.4;
+        }
+        const noiseSrc = audioCtx.createBufferSource();
+        noiseSrc.buffer = noiseBuf;
+        noiseSrc.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 420;
+        filter.Q.value = 0.7;
+
+        windGain = audioCtx.createGain();
+        windGain.gain.value = 0.0001;
+
+        noiseSrc.connect(filter);
+        filter.connect(windGain);
+        windGain.connect(audioCtx.destination);
+        noiseSrc.start();
+
+        // Gentle stream shimmer
+        const waterFilter = audioCtx.createBiquadFilter();
+        waterFilter.type = "lowpass";
+        waterFilter.frequency.value = 680;
+        waterGain = audioCtx.createGain();
+        waterGain.gain.value = 0.0001;
+        const wSrc = audioCtx.createBufferSource();
+        wSrc.buffer = noiseBuf;
+        wSrc.loop = true;
+        wSrc.connect(waterFilter);
+        waterFilter.connect(waterGain);
+        waterGain.connect(audioCtx.destination);
+        wSrc.start();
+      }
+
+      function playChimeAndChord(chNum) {
+        if (!soundOn || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const notesMap = {
+          1: [392.00, 493.88, 587.33],
+          2: [440.00, 523.25, 659.25],
+          3: [349.23, 440.00, 523.25],
+          4: [329.63, 392.00, 493.88],
+          5: [523.25, 659.25, 783.99]
+        };
+        const freqs = notesMap[chNum] || [440, 554.37, 659.25];
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = idx === 2 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(f, now + idx * 0.14);
+          g.gain.setValueAtTime(0.0001, now + idx * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.024, now + idx * 0.14 + 0.12);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 1.8);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 1.9);
+        });
+      }
+
+      window.toggleGardenSound = function () {
+        ensureAudio();
+        if (!audioCtx) return;
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        soundOn = !soundOn;
+        soundBtn.classList.toggle("on", soundOn);
+        soundBtn.innerText = soundOn ? "🔊 Âm thanh" : "🔇 Âm thanh";
+        const t = audioCtx.currentTime;
+        if (soundOn) {
+          windGain.gain.setTargetAtTime(0.022, t, 0.35);
+          waterGain.gain.setTargetAtTime(0.012, t, 0.35);
+          playChimeAndChord(CHAPTERS[chapterIdx].id);
+          chimeTimer = setInterval(() => {
+            if (soundOn && (chapterIdx === 2 || chapterIdx === 4)) {
+              playChimeAndChord(CHAPTERS[chapterIdx].id);
+            }
+          }, 9500);
+        } else {
+          windGain.gain.setTargetAtTime(0.0001, t, 0.25);
+          waterGain.gain.setTargetAtTime(0.0001, t, 0.25);
+          if (chimeTimer) clearInterval(chimeTimer);
+        }
+      };
+
+      window.toggleReducedMotion = function () {
+        reducedMotion = !reducedMotion;
+        motionBtn.classList.toggle("on", reducedMotion);
+        motionBtn.innerText = reducedMotion ? "✨ Đã giảm động" : "🌿 Giảm động";
+      };
+
+      if (reducedMotion) {
+        motionBtn.classList.add("on");
+        motionBtn.innerText = "✨ Đã giảm động";
+      }
+
+      // Canvas sizing
+      let W = 0, H = 0, DPR = 1;
+      function resizeCanvas() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.floor(W * DPR);
+        canvas.height = Math.floor(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      // Entities (capped for smooth mobile performance)
+      const stars = Array.from({ length: 48 }, (_, i) => ({
+        x: ((i * 97) % 100) / 100,
+        y: ((i * 53) % 52) / 100,
+        r: 0.7 + (i % 3) * 0.65,
+        phase: i * 0.7,
+        speed: 0.02 + (i % 5) * 0.008
+      }));
+
+      const clouds = Array.from({ length: 4 }, (_, i) => ({
+        x: i * 0.32,
+        y: 0.12 + (i % 2) * 0.08,
+        w: 150 + i * 35,
+        h: 34 + (i % 2) * 10,
+        speed: 0.008 + i * 0.003,
+        depth: 0.32
+      }));
+
+      const petals = Array.from({ length: 28 }, (_, i) => ({
+        x: Math.random(),
+        y: Math.random(),
+        size: 5 + (i % 4) * 2.2,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.04,
+        vy: 0.00055 + (i % 5) * 0.00022,
+        vx: (Math.random() - 0.35) * 0.0004,
+        swayPhase: Math.random() * Math.PI * 2,
+        depth: i % 5 === 0 ? 1.32 : (i % 3 === 0 ? 0.92 : 0.68),
+        tint: i % 2 === 0 ? "rgba(251, 207, 232, 0.85)" : "rgba(254, 205, 211, 0.78)"
+      }));
+
+      const fireflies = Array.from({ length: 26 }, (_, i) => {
+        const angle = (i / 26) * Math.PI * 2;
+        const rad = 55 + (i % 6) * 24;
+        return {
+          x: Math.random(),
+          y: 0.32 + Math.random() * 0.58,
+          r: 1.8 + (i % 3) * 0.9,
+          phase: i * 0.9,
+          angle,
+          rad,
+          depth: 0.55 + (i % 4) * 0.22,
+          color: i % 3 === 0 ? "#fde68a" : (i % 3 === 1 ? "#fbcfe8" : "#c4b5fd")
+        };
+      });
+
+      const butterflies = [
+        { x: 0.2, y: 0.36, phase: 0, speed: 0.0007, dir: 1, wing: 0, color: "#f9a8d4", depth: 0.95 },
+        { x: 0.78, y: 0.42, phase: 2.1, speed: 0.0006, dir: -1, wing: 1.5, color: "#c4b5fd", depth: 0.85 },
+        { x: 0.45, y: 0.28, phase: 4.0, speed: 0.00055, dir: 1, wing: 3.1, color: "#a5f3fc", depth: 1.15 }
+      ];
+
+      let shootingStar = null;
+      let nextStarAt = 3.5;
+
+      function lerpColor(a, b, t) {
+        return a.map((v, i) => Math.round(v + (b[i] - v) * t));
+      }
+
+      function getSkyPalette(idx, timeSec) {
+        // Night lavender/indigo -> Dawn rose/gold at chapter 5
+        const nightTop = [11, 14, 34];
+        const nightMid = [34, 24, 62];
+        const nightBot = [56, 34, 76];
+
+        const dawnTop = [44, 34, 78];
+        const dawnMid = [148, 86, 128];
+        const dawnBot = [244, 184, 134];
+
+        const dawnMix = idx === 4 ? Math.min(1, 0.35 + (Math.sin(timeSec * 0.4) * 0.1 + 0.55)) : 0;
+        const top = lerpColor(nightTop, dawnTop, dawnMix);
+        const mid = lerpColor(nightMid, dawnMid, dawnMix);
+        const bot = lerpColor(nightBot, dawnBot, dawnMix);
+        return {
+          top: `rgb(${top.join(",")})`,
+          mid: `rgb(${mid.join(",")})`,
+          bot: `rgb(${bot.join(",")})`
+        };
+      }
+
+      function drawCherryTree(side, t, parallaxX, bloomFactor) {
+        const baseX = side === "left" ? W * (0.04 + parallaxX * 0.04) : W * (0.96 + parallaxX * 0.04);
+        const baseY = H * 0.86;
+        const dir = side === "left" ? 1 : -1;
+        const sway = reducedMotion ? 0 : Math.sin(t * 1.1 + (side === "left" ? 0 : 1.8)) * 0.025;
+
+        ctx.save();
+        ctx.translate(baseX, baseY);
+        ctx.rotate(sway);
+
+        // Trunk & boughs
+        ctx.strokeStyle = "rgba(44, 29, 46, 0.85)";
+        ctx.lineWidth = Math.max(7, W * 0.022);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(dir * 26, -H * 0.18, dir * 56, -H * 0.34);
+        ctx.stroke();
+
+        ctx.lineWidth = Math.max(4, W * 0.012);
+        ctx.beginPath();
+        ctx.moveTo(dir * 28, -H * 0.18);
+        ctx.quadraticCurveTo(dir * 82, -H * 0.25, dir * 112, -H * 0.31);
+        ctx.stroke();
+
+        // Blossom clusters
+        const clusters = [
+          { x: dir * 56, y: -H * 0.35, r: 34 },
+          { x: dir * 24, y: -H * 0.39, r: 28 },
+          { x: dir * 95, y: -H * 0.31, r: 26 },
+          { x: dir * 72, y: -H * 0.24, r: 22 }
+        ];
+        clusters.forEach((c, i) => {
+          const pulse = 1 + (reducedMotion ? 0 : Math.sin(t * 1.6 + i) * 0.04);
+          const rad = c.r * bloomFactor * pulse;
+          const grad = ctx.createRadialGradient(c.x, c.y, 2, c.x, c.y, rad);
+          grad.addColorStop(0, "rgba(255, 228, 236, 0.85)");
+          grad.addColorStop(0.55, "rgba(249, 168, 212, 0.55)");
+          grad.addColorStop(1, "rgba(244, 114, 182, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, rad, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+      }
+
+      function drawLantern(x, y, t, scale = 1) {
+        const swing = reducedMotion ? 0 : Math.sin(t * 1.9 + x * 0.02) * 0.07;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(swing);
+        ctx.scale(scale, scale);
+
+        const glow = ctx.createRadialGradient(0, 12, 2, 0, 12, 42);
+        glow.addColorStop(0, "rgba(254, 240, 138, 0.65)");
+        glow.addColorStop(0.5, "rgba(251, 191, 36, 0.22)");
+        glow.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 12, 42, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Post & lantern body
+        ctx.strokeStyle = "rgba(253, 230, 138, 0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -14);
+        ctx.lineTo(0, 0);
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(254, 243, 199, 0.92)";
+        ctx.beginPath();
+        ctx.ellipse(0, 11, 8, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawGateAndVines(t, openAmt, parallaxX) {
+        const cx = W * 0.5 + parallaxX * 14;
+        const cy = H * 0.52;
+        const gateW = Math.min(W * 0.34, 145) * (1 - openAmt * 0.72);
+        const gateH = Math.min(H * 0.36, 220);
+
+        ctx.save();
+        // Inner warm garden light when gate opens
+        if (openAmt > 0.05) {
+          const innerGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, gateH * (0.6 + openAmt * 0.9));
+          innerGrad.addColorStop(0, `rgba(254, 249, 195, ${0.42 * openAmt})`);
+          innerGrad.addColorStop(0.5, `rgba(251, 207, 232, ${0.24 * openAmt})`);
+          innerGrad.addColorStop(1, "rgba(167, 139, 250, 0)");
+          ctx.fillStyle = innerGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, gateH * 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Arch & doors
+        ctx.strokeStyle = "rgba(167, 243, 208, 0.65)";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy - gateH * 0.22, Math.min(W * 0.36, 150), Math.PI, 0);
+        ctx.stroke();
+
+        // Left & right gate leaves
+        ctx.strokeStyle = "rgba(233, 213, 255, 0.75)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx - gateW, cy - gateH * 0.22, Math.max(8, gateW), gateH * 0.62);
+        ctx.strokeRect(cx, cy - gateH * 0.22, Math.max(8, gateW), gateH * 0.62);
+
+        // Roses along arch
+        const roseCoords = [-0.85, -0.45, 0, 0.45, 0.85];
+        const archR = Math.min(W * 0.36, 150);
+        roseCoords.forEach((angFactor, idx) => {
+          const ang = Math.PI * (0.5 + angFactor * 0.48);
+          const rx = cx + Math.cos(ang) * archR;
+          const ry = (cy - gateH * 0.22) - Math.sin(ang) * archR;
+          const pulse = 1 + (reducedMotion ? 0 : Math.sin(t * 2 + idx) * 0.14);
+          ctx.fillStyle = idx % 2 === 0 ? "rgba(251, 113, 133, 0.9)" : "rgba(251, 207, 232, 0.9)";
+          ctx.beginPath();
+          ctx.arc(rx, ry, 6.5 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.restore();
+      }
+
+      function drawPondAndLotus(t, parallaxX) {
+        const pondY = H * 0.67 + parallaxX * 4;
+        const pondGrad = ctx.createLinearGradient(0, pondY - 20, 0, H);
+        pondGrad.addColorStop(0, "rgba(49, 46, 129, 0.48)");
+        pondGrad.addColorStop(0.5, "rgba(67, 56, 202, 0.35)");
+        pondGrad.addColorStop(1, "rgba(19, 24, 54, 0.72)");
+
+        ctx.save();
+        ctx.fillStyle = pondGrad;
+        ctx.beginPath();
+        ctx.ellipse(W * 0.5, pondY + H * 0.14, W * 0.62, H * 0.24, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Moon reflection shimmer on water
+        for (let i = 0; i < 6; i++) {
+          const ry = pondY + 12 + i * 16;
+          const rw = (22 + i * 9) * (0.85 + Math.sin(t * 2.2 + i) * 0.15);
+          const rx = W * 0.72 + Math.sin(t * 1.5 + i) * 10;
+          ctx.fillStyle = `rgba(254, 249, 195, ${0.22 - i * 0.025})`;
+          ctx.fillRect(rx - rw * 0.5, ry, rw, 2.2);
+        }
+
+        // Lotus flowers on pond
+        const lotuses = [
+          { x: W * 0.28, y: pondY + 24 },
+          { x: W * 0.56, y: pondY + 46 }
+        ];
+        lotuses.forEach((l, idx) => {
+          const bob = reducedMotion ? 0 : Math.sin(t * 1.7 + idx * 2) * 3;
+          ctx.fillStyle = "rgba(110, 231, 183, 0.35)";
+          ctx.beginPath();
+          ctx.ellipse(l.x, l.y + bob + 4, 22, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "rgba(251, 207, 232, 0.9)";
+          ctx.beginPath();
+          ctx.arc(l.x, l.y + bob - 2, 7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      function drawHeartParticleFormation(t, cx, cy, intensity) {
+        const count = 34;
+        const scale = Math.min(W, H) * 0.0115 * (1 + Math.sin(t * 1.8) * 0.04);
+
+        ctx.save();
+        // Soft halo rings
+        for (let r = 1; r <= 3; r++) {
+          const rad = (26 + r * 22 + ((t * 18) % 24)) * intensity;
+          ctx.strokeStyle = `rgba(251, 207, 232, ${Math.max(0, 0.22 - r * 0.06) * intensity})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < count; i++) {
+          const u = (i / count) * Math.PI * 2;
+          const hx = 16 * Math.pow(Math.sin(u), 3);
+          const hy = -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u));
+
+          const jitter = reducedMotion ? 0 : Math.sin(t * 2.5 + i * 1.3) * 2.4;
+          const px = cx + hx * scale + jitter;
+          const py = cy + hy * scale + jitter;
+
+          const grad = ctx.createRadialGradient(px, py, 0.5, px, py, 9);
+          grad.addColorStop(0, i % 3 === 0 ? "rgba(254, 240, 138, 0.95)" : "rgba(251, 207, 232, 0.95)");
+          grad.addColorStop(1, "rgba(251, 113, 133, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawButterfly(b, t, camShift) {
+        const bx = b.x * W + camShift * (b.depth - 0.8) * 24;
+        const by = b.y * H + (reducedMotion ? 0 : Math.sin(t * 2 + b.phase) * 14);
+        const flap = reducedMotion ? 0.7 : Math.abs(Math.sin(t * 9 + b.wing)) * 0.85 + 0.15;
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.scale(b.dir, 1);
+
+        // Glow
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Wings
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.ellipse(-5 * flap, -3, 7 * flap, 5, -0.35, 0, Math.PI * 2);
+        ctx.ellipse(5 * flap, -3, 7 * flap, 5, 0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      let lastTs = performance.now();
+      function renderFrame(now) {
+        const dt = Math.min(0.05, (now - lastTs) / 1000);
+        lastTs = now;
+        const t = now / 1000;
+
+        camProgress += (camTarget - camProgress) * Math.min(1, dt * 3.2);
+        gateOpen += (gateTarget - gateOpen) * Math.min(1, dt * 3.0);
+        swirlBoost = Math.max(0, swirlBoost - dt * 0.85);
+        petalGust = Math.max(0, petalGust - dt * 0.75);
+        bloomWave = Math.max(0, bloomWave - dt * 0.8);
+
+        const camShift = Math.sin(camProgress * Math.PI * 0.5) * 26;
+        const pal = getSkyPalette(chapterIdx, t);
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+        skyGrad.addColorStop(0, pal.top);
+        skyGrad.addColorStop(0.55, pal.mid);
+        skyGrad.addColorStop(1, pal.bot);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Far layer: Stars, Moon, Clouds, Shooting star
+        stars.forEach((s) => {
+          const sx = ((s.x * W + camShift * 0.25) % W + W) % W;
+          const sy = s.y * H;
+          const alpha = 0.35 + (reducedMotion ? 0.35 : (Math.sin(t * 2.4 + s.phase) * 0.35 + 0.35));
+          ctx.fillStyle = `rgba(255, 250, 240, ${alpha.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Soft moon
+        const moonX = W * 0.76 + camShift * 0.2;
+        const moonY = H * 0.17;
+        const moonGlow = ctx.createRadialGradient(moonX, moonY, 6, moonX, moonY, 68);
+        moonGlow.addColorStop(0, "rgba(254, 249, 195, 0.92)");
+        moonGlow.addColorStop(0.35, "rgba(253, 230, 138, 0.25)");
+        moonGlow.addColorStop(1, "rgba(253, 230, 138, 0)");
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, 68, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(254, 249, 195, 0.95)";
+        ctx.beginPath();
+        ctx.arc(moonX, moonY, 20, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Clouds
+        clouds.forEach((c) => {
+          if (!reducedMotion) c.x = (c.x + c.speed * dt) % 1.3;
+          const cx = ((c.x - 0.15) * W + camShift * 0.35);
+          const cy = c.y * H;
+          ctx.fillStyle = "rgba(221, 214, 254, 0.08)";
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, c.w * 0.5, c.h * 0.4, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Occasional shooting star
+        if (!reducedMotion && t > nextStarAt && !shootingStar) {
+          shootingStar = { x: W * 0.2 + Math.random() * W * 0.5, y: H * 0.08, vx: 260, vy: 110, life: 0.7 };
+          nextStarAt = t + 6.5 + Math.random() * 5;
+        }
+        if (shootingStar) {
+          shootingStar.x += shootingStar.vx * dt;
+          shootingStar.y += shootingStar.vy * dt;
+          shootingStar.life -= dt;
+          ctx.strokeStyle = `rgba(254, 249, 195, ${Math.max(0, shootingStar.life)})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(shootingStar.x, shootingStar.y);
+          ctx.lineTo(shootingStar.x - 36, shootingStar.y - 15);
+          ctx.stroke();
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
+
+        // Mid layer per chapter
+        const bloomFactor = chapterIdx === 4 ? 1.18 : (0.85 + chapterIdx * 0.07 + bloomWave * 0.2);
+        if (chapterIdx === 0) {
+          drawGateAndVines(t, gateOpen, camShift * 0.04);
+          drawLantern(W * 0.22 + camShift * 0.5, H * 0.56, t, 0.9);
+          drawLantern(W * 0.78 + camShift * 0.5, H * 0.56, t, 0.9);
+        } else if (chapterIdx === 1) {
+          // Garden path + lanterns
+          ctx.fillStyle = "rgba(233, 213, 255, 0.12)";
+          ctx.beginPath();
+          ctx.moveTo(W * 0.42, H * 0.52);
+          ctx.lineTo(W * 0.58, H * 0.52);
+          ctx.lineTo(W * 0.84, H);
+          ctx.lineTo(W * 0.16, H);
+          ctx.closePath();
+          ctx.fill();
+          drawLantern(W * 0.26 + camShift * 0.6, H * 0.55, t, 0.85);
+          drawLantern(W * 0.74 + camShift * 0.6, H * 0.63, t, 1.0);
+        } else if (chapterIdx === 2) {
+          drawPondAndLotus(t, camShift * 0.03);
+        } else if (chapterIdx === 3) {
+          drawHeartParticleFormation(t, W * 0.5 + camShift * 0.3, H * 0.31, 0.95 + swirlBoost * 0.25);
+        } else if (chapterIdx === 4) {
+          drawPondAndLotus(t, camShift * 0.03);
+          const sunGrad = ctx.createRadialGradient(W * 0.5, H * 0.24, 10, W * 0.5, H * 0.24, Math.min(W, H) * 0.55);
+          sunGrad.addColorStop(0, "rgba(254, 240, 138, 0.35)");
+          sunGrad.addColorStop(0.5, "rgba(251, 207, 232, 0.16)");
+          sunGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
+          ctx.fillStyle = sunGrad;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        drawCherryTree("left", t, camShift * 0.04, bloomFactor);
+        drawCherryTree("right", t, camShift * 0.04, bloomFactor);
+
+        // Fireflies & light particles
+        const ffCount = chapterIdx === 4 ? 10 : fireflies.length;
+        for (let i = 0; i < ffCount; i++) {
+          const f = fireflies[i];
+          if (!reducedMotion) {
+            f.angle += (0.45 + swirlBoost * 2.4) * dt * (i % 2 === 0 ? 1 : -1);
+            f.y -= (0.012 + swirlBoost * 0.03) * dt;
+            if (f.y < 0.18) f.y = 0.86;
+          }
+          const swirlX = swirlBoost > 0.02 ? Math.cos(f.angle) * f.rad * swirlBoost * 0.45 : 0;
+          const fx = f.x * W + swirlX + camShift * (f.depth - 0.6) * 20;
+          const fy = f.y * H;
+          const glowA = 0.35 + (reducedMotion ? 0.3 : (Math.sin(t * 3 + f.phase) * 0.35 + 0.35));
+
+          ctx.fillStyle = f.color;
+          ctx.globalAlpha = Math.min(1, glowA);
+          ctx.beginPath();
+          ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // Butterflies
+        butterflies.forEach((b) => {
+          if (!reducedMotion) {
+            b.x += b.speed * b.dir * (1 + petalGust * 1.4) * (dt * 60);
+            if (b.x > 1.08) b.x = -0.08;
+            if (b.x < -0.08) b.x = 1.08;
+          }
+          drawButterfly(b, t, camShift);
+        });
+
+        // Foreground & falling cherry petals
+        petals.forEach((p) => {
+          if (!reducedMotion) {
+            const gustBoost = 1 + petalGust * 4.2;
+            p.y += p.vy * gustBoost * (dt * 60);
+            p.x += (p.vx * gustBoost + Math.sin(t * 1.5 + p.swayPhase) * 0.00028 * gustBoost) * (dt * 60);
+            p.rot += p.vRot * gustBoost * (dt * 60);
+            if (p.y > 1.06) {
+              p.y = -0.05;
+              p.x = Math.random();
+            }
+            if (p.x > 1.08) p.x = -0.05;
+            if (p.x < -0.05) p.x = 1.08;
+          }
+
+          const px = p.x * W + camShift * (p.depth - 0.8) * 32;
+          const py = p.y * H;
+
+          ctx.save();
+          ctx.translate(px, py);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.tint;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        requestAnimationFrame(renderFrame);
+      }
+      requestAnimationFrame(renderFrame);
+
+      function renderChapterContent(idx) {
+        lineTimers.forEach((id) => clearTimeout(id));
+        lineTimers = [];
+
+        const ch = CHAPTERS[idx];
+        pillEl.innerText = ch.pill;
+        tagEl.innerText = ch.tag;
+        nextBtn.innerText = ch.btn;
+        prevBtn.style.display = idx > 0 ? "inline-block" : "none";
+
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+
+        linesEl.innerHTML = ch.lines.map((item, i) =>
+          `<p id="g-line-${i}" class="g-line ${item.cls}">${item.text}</p>`
+        ).join("");
+
+        ch.lines.forEach((_, i) => {
+          const delay = reducedMotion ? 40 : (160 + i * 520);
+          const tid = setTimeout(() => {
+            const el = document.getElementById(`g-line-${i}`);
+            if (el) el.classList.add("show");
+          }, delay);
+          lineTimers.push(tid);
+        });
+
+        if (idx === 0) gateTarget = 0.12;
+        if (idx === 3) swirlBoost = 1;
+        if (idx === 4) bloomWave = 1;
+      }
+
+      function triggerChapterTransition(nextIdx, type) {
+        if (isTransitioning || nextIdx < 0 || nextIdx >= CHAPTERS.length) return;
+        isTransitioning = true;
+
+        camTarget = nextIdx;
+        if (nextIdx >= 1) gateTarget = 1;
+        if (type === "petal") petalGust = 1;
+        if (type === "particle") swirlBoost = 1;
+        if (type === "bloom") bloomWave = 1;
+
+        fxLayer.classList.remove("active-blur", "active-light", "active-bloom");
+        if (type === "blur") fxLayer.classList.add("active-blur");
+        if (type === "light") fxLayer.classList.add("active-light");
+        if (type === "bloom") fxLayer.classList.add("active-bloom");
+
+        cardEl.classList.add("card-swap");
+        playChimeAndChord(CHAPTERS[nextIdx].id);
+
+        setTimeout(() => {
+          chapterIdx = nextIdx;
+          renderChapterContent(chapterIdx);
+          cardEl.classList.remove("card-swap");
+        }, 360);
+
+        setTimeout(() => {
+          fxLayer.classList.remove("active-blur", "active-light", "active-bloom");
+          isTransitioning = false;
+        }, 820);
+      }
+
+      window.nextGardenChapter = function () {
+        if (chapterIdx >= CHAPTERS.length - 1) {
+          window.enterMainAppFromGarden();
+          return;
+        }
+        const tType = CHAPTERS[chapterIdx].transitionType || "blur";
+        triggerChapterTransition(chapterIdx + 1, tType);
+      };
+
+      window.prevGardenChapter = function () {
+        if (chapterIdx > 0) {
+          triggerChapterTransition(chapterIdx - 1, "blur");
+        }
+      };
+
+      window.enterMainAppFromGarden = function () {
+        if (chimeTimer) clearInterval(chimeTimer);
+        if (soundOn && audioCtx) {
+          const t = audioCtx.currentTime;
+          windGain.gain.setTargetAtTime(0.0001, t, 0.2);
+          waterGain.gain.setTargetAtTime(0.0001, t, 0.2);
+        }
+        overlay.classList.add("exiting");
+        setTimeout(() => {
+          overlay.style.display = "none";
+        }, 950);
+      };
+
+      renderChapterContent(0);
+    })();
+  </script>
+
   <div class="stars"></div>
 
   <div class="container">
@@ -665,14 +1759,12 @@
       <p>Chồng & Vợ • Chia sẻ từng khoảnh khắc mỗi ngày 💕</p>
     </header>
 
-    <!-- Đếm ngược & Chúc mừng ngày 14 hàng tháng -->
     <div id="anniv-box" class="anniv-card">
       <div class="anniv-title" id="anniv-title">💖 Đếm ngược tới ngày 14</div>
       <div class="anniv-sub" id="anniv-sub">Đang tính toán...</div>
       <div id="anniv-extra"></div>
     </div>
 
-    <!-- Màn hình chọn vai trò -->
     <div id="role-screen" class="card role-box" style="display:none;">
       <h2>Ai đang mở máy đó ạ? 🥰</h2>
       <p>Chọn đúng người để đồng bộ trạng thái với nửa kia nhé!</p>
@@ -686,12 +1778,10 @@
       </div>
     </div>
 
-    <!-- Màn hình chính -->
     <div id="main-screen" style="display:none;">
       <div id="period-banner" class="period-banner">🍓 Đến kì dâu</div>
       <div id="love-banner" class="love-banner"></div>
 
-      <!-- Thẻ của bản thân -->
       <div class="card">
         <div class="profile-row">
           <div class="avatar-wrap" id="my-avatar">
@@ -716,6 +1806,7 @@
             <div class="mood-grid">
               <button class="mood-chip activity" onclick="setMood('💼 Đang đi làm')">💼 Đang đi làm</button>
               <button class="mood-chip activity" onclick="setMood('🏢 Đã đến cty rồi nè')">🏢 Đã đến cty</button>
+              <button class="mood-chip activity" onclick="setMood('💼 Nay tăng ca')">💼 Nay tăng ca</button>
               <button class="mood-chip activity" onclick="setMood('📚 Đang học tập chăm chỉ')">📚 Đang học tập</button>
               <button class="mood-chip activity" onclick="setMood('🛵 Đang trên đường đón nè')">🛵 Đang trên đường đón</button>
               <button class="mood-chip activity" onclick="setMood('🏠 Đi làm về rồi nè')">🏠 Đi làm về rồi</button>
@@ -759,7 +1850,6 @@
         </div>
       </div>
 
-      <!-- Thẻ của người kia -->
       <div class="card">
         <div class="profile-row" style="margin-bottom:0;">
           <div class="avatar-wrap" id="partner-avatar">
@@ -779,7 +1869,6 @@
         <button class="nudge-btn" id="nudge-btn" onclick="sendLoveNudge()">💕 Gửi tim & nhắc ngủ ngoan</button>
       </div>
 
-      <!-- Khoảng cách & Thời tiết của cả hai -->
       <div class="card">
         <div class="top-line" style="margin-bottom:4px;">
           <span class="user-title" style="font-size:1.02rem;">📍 Khoảng cách & Thời tiết</span>
@@ -800,7 +1889,6 @@
         <button class="geo-btn" id="geo-btn" onclick="updateLocationAndWeather()">📍 Cập nhật vị trí & thời tiết của mình</button>
       </div>
 
-      <!-- Dòng thời gian hoạt động trong ngày -->
       <div class="card">
         <div class="top-line" style="margin-bottom:8px;">
           <span class="user-title" style="font-size:1.02rem;">🕒 Dòng thời gian trong ngày</span>
@@ -814,7 +1902,6 @@
         </div>
       </div>
 
-      <!-- Đếm số lần thức khuya -->
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-label">🦉 Cú đêm — Chồng</div>
@@ -828,7 +1915,6 @@
         </div>
       </div>
 
-      <!-- Lịch sử giấc ngủ -->
       <div class="card">
         <div class="top-line" style="margin-bottom:8px;">
           <span class="user-title" style="font-size:1.02rem;">📖 Nhật ký những đêm qua</span>
@@ -868,7 +1954,7 @@
     // Mốc chuẩn: 14/12/2026 là tròn 10 tháng yêu nhau
     const BASE_ANNIV_MONTHS = 10;
     const BASE_TARGET_YEAR = 2026;
-    const BASE_TARGET_MONTH_IDX = 11; // Tháng 12 (0-indexed: 11)
+    const BASE_TARGET_MONTH_IDX = 11;
 
     function getTarget14th(nowDate) {
       const startOfToday = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate());
